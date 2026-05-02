@@ -45,11 +45,9 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div
-      className="flex min-h-screen flex-col items-center justify-center"
-      style={{ backgroundColor: "var(--content-bg)" }}
-    >
-      <div className="mb-8 flex items-center gap-2">
+    <div className="relative min-h-screen" style={{ backgroundColor: "var(--content-bg)" }}>
+      {/* Wordmark — top-left */}
+      <div className="absolute left-6 top-6 flex items-center gap-2">
         <div
           className="flex h-8 w-8 items-center justify-center rounded-md text-sm font-black text-white"
           style={{ backgroundColor: ADMIN_RED }}
@@ -66,48 +64,50 @@ export default function AdminLoginPage() {
           ADMIN
         </Badge>
       </div>
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle className="text-[15px]">Platform Administration</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-1.5">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
-            {error && (
-              <p className="text-[12px]" style={{ color: "var(--danger)" }}>
-                {error}
-              </p>
-            )}
-            <Button
-              type="submit"
-              className="w-full text-white"
-              style={{ backgroundColor: ADMIN_RED }}
-              disabled={loading}
-            >
-              {loading ? "Signing in…" : "Sign in"}
-            </Button>
-          </form>
-        </CardContent>
-      </Card>
+      {/* Centered card */}
+      <div className="flex min-h-screen items-center justify-center px-4">
+        <Card className="w-full max-w-sm">
+          <CardHeader>
+            <CardTitle className="text-[15px]">Platform Administration</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+              {error && (
+                <p className="text-[12px]" style={{ color: "var(--danger)" }}>
+                  {error}
+                </p>
+              )}
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={loading}
+              >
+                {loading ? "Signing in…" : "Sign in"}
+              </Button>
+            </form>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }
