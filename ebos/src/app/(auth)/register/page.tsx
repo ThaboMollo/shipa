@@ -26,6 +26,7 @@ export default function RegisterPage() {
   const [error, setError] = useState("");
 
   const register = api.auth.register.useMutation({
+    onMutate: () => setError(""),
     onSuccess: () => router.push("/verify?pending=true"),
     onError: (e) => setError(e.message),
   });
@@ -106,6 +107,7 @@ export default function RegisterPage() {
                   onChange={handleChange}
                   required
                   minLength={8}
+                  autoComplete="new-password"
                 />
               </div>
               {error && (

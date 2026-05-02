@@ -27,22 +27,26 @@ function LoginForm() {
     e.preventDefault();
     setLoading(true);
     setError("");
+    try {
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
 
-    const result = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-    });
+      if (result?.error) {
+        setError("Invalid email or password.");
+        return;
+      }
 
-    setLoading(false);
-
-    if (result?.error) {
-      setError("Invalid email or password.");
-      return;
+      const raw = params.get("callbackUrl") ?? "/";
+      const callbackUrl = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/";
+      router.push(callbackUrl);
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    const callbackUrl = params.get("callbackUrl") ?? "/";
-    router.push(callbackUrl);
   }
 
   return (
@@ -119,7 +123,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: "var(--content-bg)" }} />}>
       <LoginForm />
     </Suspense>
   );

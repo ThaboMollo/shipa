@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { signIn, signOut, getSession } from "next-auth/react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
 import { Label } from "~/components/ui/label";
@@ -16,8 +16,9 @@ import { Badge } from "~/components/ui/badge";
 
 const ADMIN_RED = "#ef4444";
 
-export default function AdminLoginPage() {
+function AdminLoginForm() {
   const router = useRouter();
+  const params = useSearchParams();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -27,21 +28,33 @@ export default function AdminLoginPage() {
     e.preventDefault();
     setLoading(true);
     setError("");
+    try {
+      const result = await signIn("credentials", {
+        email,
+        password,
+        redirect: false,
+      });
 
-    const result = await signIn("credentials", {
-      email,
-      password,
-      redirect: false,
-    });
+      if (result?.error) {
+        setError("Invalid credentials.");
+        return;
+      }
 
-    setLoading(false);
+      const session = await getSession();
+      if (session?.user?.role !== "PLATFORM_ADMIN") {
+        await signOut({ redirect: false });
+        setError("Access denied. This login is for platform administrators only.");
+        return;
+      }
 
-    if (result?.error) {
-      setError("Invalid credentials.");
-      return;
+      const raw = params.get("callbackUrl") ?? "/admin";
+      const callbackUrl = raw.startsWith("/") && !raw.startsWith("//") ? raw : "/admin";
+      router.push(callbackUrl);
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    router.push("/admin");
   }
 
   return (
@@ -80,6 +93,7 @@ export default function AdminLoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
+                  autoComplete="email"
                 />
               </div>
               <div className="space-y-1.5">
@@ -90,6 +104,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
+                  autoComplete="current-password"
                 />
               </div>
               {error && (
@@ -109,5 +124,13 @@ export default function AdminLoginPage() {
         </Card>
       </div>
     </div>
+  );
+}
+
+export default function AdminLoginPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: "var(--content-bg)" }} />}>
+      <AdminLoginForm />
+    </Suspense>
   );
 }

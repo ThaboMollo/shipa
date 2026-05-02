@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { api } from "~/trpc/react";
 import {
@@ -14,15 +14,17 @@ function VerifyForm() {
   const params = useSearchParams();
   const router = useRouter();
   const token = params.get("token");
-  const pending = params.get("pending");
+  const isPending = params.get("pending") === "true";
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
 
-  const verify = api.auth.verifyEmail.useMutation({
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const { mutate: verifyMutate } = api.auth.verifyEmail.useMutation({
     onSuccess: () => {
       setStatus("success");
-      setTimeout(() => router.push("/login"), 2000);
+      timerRef.current = setTimeout(() => router.push("/login"), 2000);
     },
     onError: () => setStatus("error"),
   });
@@ -30,10 +32,15 @@ function VerifyForm() {
   useEffect(() => {
     if (token && status === "idle") {
       setStatus("loading");
-      verify.mutate({ token });
+      verifyMutate({ token });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [token]);
+  }, [token, status, verifyMutate]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   return (
     <div className="relative min-h-screen" style={{ backgroundColor: "var(--content-bg)" }}>
@@ -54,7 +61,7 @@ function VerifyForm() {
         <Card className="w-full max-w-sm text-center">
           <CardHeader>
             <CardTitle className="text-[15px]">
-              {pending
+              {isPending
                 ? "Check your email"
                 : status === "success"
                   ? "Email verified!"
@@ -68,7 +75,7 @@ function VerifyForm() {
               className="text-[13px]"
               style={{ color: "var(--text-secondary)" }}
             >
-              {pending &&
+              {isPending &&
                 "We sent a verification link to your email. Click it to activate your account."}
               {status === "success" &&
                 "Your email is verified. Redirecting to login…"}
@@ -85,7 +92,7 @@ function VerifyForm() {
 
 export default function VerifyPage() {
   return (
-    <Suspense>
+    <Suspense fallback={<div className="min-h-screen" style={{ backgroundColor: "var(--content-bg)" }} />}>
       <VerifyForm />
     </Suspense>
   );
