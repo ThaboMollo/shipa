@@ -66,23 +66,13 @@ export const authRouter = createTRPCRouter({
 
       const verifyUrl = `${process.env.NEXTAUTH_URL ?? "http://localhost:3000"}/verify?token=${token}`;
 
-      // Email template stub — replace with real template after Task 10
-      try {
-        const React = await import("react");
-        const stubEmail = React.createElement(
-          "div",
-          null,
-          `Verify your EBOS account: ${verifyUrl}`,
-        );
-        await sendEmail({
-          to: user.email,
-          subject: "Verify your EBOS account",
-          react: stubEmail,
-        });
-      } catch {
-        // Skip silently in development
-        console.warn("[auth.register] Email send failed");
-      }
+      const { EmailVerificationEmail } = await import("~/emails/email-verification");
+      const React = (await import("react")).default;
+      await sendEmail({
+        to: user.email,
+        subject: "Verify your EBOS account",
+        react: React.createElement(EmailVerificationEmail, { name: user.name, verifyUrl }),
+      });
 
       return { success: true, tenantSlug: tenant.slug };
     }),
@@ -108,22 +98,13 @@ export const authRouter = createTRPCRouter({
 
       await prisma.verificationToken.delete({ where: { token: input.token } });
 
-      // Email template stub — replace with real template after Task 10
-      try {
-        const React = await import("react");
-        const stubEmail = React.createElement(
-          "div",
-          null,
-          `Welcome to EBOS, ${user.name}!`,
-        );
-        await sendEmail({
-          to: user.email,
-          subject: "Welcome to EBOS!",
-          react: stubEmail,
-        });
-      } catch {
-        console.warn("[auth.verifyEmail] Welcome email send failed");
-      }
+      const { WelcomeEmail } = await import("~/emails/welcome");
+      const React = (await import("react")).default;
+      await sendEmail({
+        to: user.email,
+        subject: "Welcome to EBOS!",
+        react: React.createElement(WelcomeEmail, { name: user.name }),
+      });
 
       return { success: true };
     }),
@@ -152,22 +133,13 @@ export const authRouter = createTRPCRouter({
 
       const resetUrl = `${process.env.NEXTAUTH_URL ?? "http://localhost:3000"}/login?reset=${token}`;
 
-      // Email template stub — replace with real template after Task 10
-      try {
-        const React = await import("react");
-        const stubEmail = React.createElement(
-          "div",
-          null,
-          `Reset your EBOS password: ${resetUrl}`,
-        );
-        await sendEmail({
-          to: input.email,
-          subject: "Reset your EBOS password",
-          react: stubEmail,
-        });
-      } catch {
-        console.warn("[auth.requestPasswordReset] Password reset email send failed");
-      }
+      const { PasswordResetEmail } = await import("~/emails/password-reset");
+      const React = (await import("react")).default;
+      await sendEmail({
+        to: input.email,
+        subject: "Reset your EBOS password",
+        react: React.createElement(PasswordResetEmail, { name: user.name, resetUrl }),
+      });
 
       return { success: true };
     }),
