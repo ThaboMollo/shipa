@@ -10,9 +10,10 @@
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import { ZodError } from "zod";
+import { type Role } from "@prisma/client";
 
 import { auth } from "~/server/auth";
-import { db } from "~/server/db";
+import { prisma } from "~/lib/prisma";
 
 /**
  * 1. CONTEXT
@@ -29,12 +30,43 @@ import { db } from "~/server/db";
 export const createTRPCContext = async (opts: { headers: Headers }) => {
   const session = await auth();
 
+  const tenantSlug = opts.headers.get("x-tenant-slug");
+  let tenantId: string | null = null;
+  let userRole: Role | null = null;
+
+  if (session?.user?.id && tenantSlug) {
+    const tenant = await prisma.tenant.findUnique({ where: { slug: tenantSlug } });
+    if (tenant) {
+      tenantId = tenant.id;
+      const roleRecord = await prisma.userRole.findUnique({
+        where: { userId_tenantId: { userId: session.user.id, tenantId: tenant.id } },
+      });
+      userRole = roleRecord?.role ?? null;
+    }
+  }
+
   return {
-    db,
     session,
-    ...opts,
+    db: prisma,
+    prisma,
+    tenantId,
+    userRole,
+    assertTenantMember: () => {
+      if (!session?.user) throw new TRPCError({ code: "UNAUTHORIZED" });
+      if (!tenantId) throw new TRPCError({ code: "UNAUTHORIZED", message: "No tenant context" });
+      if (!userRole) throw new TRPCError({ code: "FORBIDDEN", message: "Not a member of this tenant" });
+    },
+    assertPlatformAdmin: () => {
+      if (!session?.user) throw new TRPCError({ code: "UNAUTHORIZED" });
+      const role = (session.user as { role?: string }).role;
+      if (userRole !== "PLATFORM_ADMIN" && role !== "PLATFORM_ADMIN") {
+        throw new TRPCError({ code: "FORBIDDEN" });
+      }
+    },
   };
 };
+
+export type Context = Awaited<ReturnType<typeof createTRPCContext>>;
 
 /**
  * 2. INITIALIZATION
