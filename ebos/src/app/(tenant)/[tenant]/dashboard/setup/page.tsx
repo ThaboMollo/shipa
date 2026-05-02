@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { api } from "~/trpc/react";
 import { Button } from "~/components/ui/button";
@@ -37,9 +37,9 @@ function LivePreview({ branding }: { branding: BrandingState }) {
           <span>About</span>
         </div>
       </div>
-      <div className="p-4" style={{ backgroundColor: "#fff" }}>
+      <div className="p-4" style={{ backgroundColor: "var(--card-bg)" }}>
         <div className="mb-3 rounded-lg border p-3" style={{ borderColor: "var(--border-default)" }}>
-          <div className="mb-1 h-20 rounded" style={{ backgroundColor: "#f1f5f9" }} />
+          <div className="mb-1 h-20 rounded" style={{ backgroundColor: "var(--accent-subtle)" }} />
           <p
             className="mt-2 text-[12px] font-semibold"
             style={{ color: branding.primaryColor, fontFamily: branding.headingFont }}
@@ -65,6 +65,12 @@ export default function SetupWizardPage() {
   const router = useRouter();
   const params = useParams<{ tenant: string }>();
   const [step, setStep] = useState<Step>(1);
+  const [storeInfo, setStoreInfo] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    address: "",
+  });
   const [branding, setBranding] = useState<BrandingState>({
     primaryColor: "#0f172a",
     secondaryColor: "#64748b",
@@ -74,17 +80,32 @@ export default function SetupWizardPage() {
     themeLayout: "MODERN",
     logoUrl: "",
   });
+  const [submitError, setSubmitError] = useState("");
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
 
   const updateBranding = api.tenant.updateBranding.useMutation({
-    onSuccess: () => router.push(`/${params.tenant}/dashboard`),
-    onError: () => {
-      // silently redirect — wizard can always be retried from settings
-      router.push(`/${params.tenant}/dashboard`);
+    onSuccess: () => {
+      setStep(4);
+      timerRef.current = setTimeout(() => router.push(`/${params.tenant}/dashboard`), 1500);
+    },
+    onError: (err) => {
+      setSubmitError(err.message ?? "Failed to save branding. Please try again.");
     },
   });
 
   function handleComplete() {
-    updateBranding.mutate({ ...branding, setupComplete: true });
+    const { logoUrl, ...rest } = branding;
+    updateBranding.mutate({
+      ...rest,
+      ...(logoUrl ? { logoUrl } : {}),
+      setupComplete: true,
+    });
   }
 
   const steps = ["Store Info", "Branding", "Theme", "Done"];
@@ -124,16 +145,37 @@ export default function SetupWizardPage() {
                     Store Info
                   </h2>
                   <div className="space-y-1.5">
+                    <Label>Store name</Label>
+                    <Input
+                      placeholder="Urban Edge"
+                      value={storeInfo.name}
+                      onChange={(e) => setStoreInfo((p) => ({ ...p, name: e.target.value }))}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
                     <Label>Store phone</Label>
-                    <Input placeholder="+27 XX XXX XXXX" />
+                    <Input
+                      placeholder="+27 XX XXX XXXX"
+                      value={storeInfo.phone}
+                      onChange={(e) => setStoreInfo((p) => ({ ...p, phone: e.target.value }))}
+                    />
                   </div>
                   <div className="space-y-1.5">
                     <Label>Store email</Label>
-                    <Input type="email" placeholder="hello@mystore.co.za" />
+                    <Input
+                      type="email"
+                      placeholder="hello@mystore.co.za"
+                      value={storeInfo.email}
+                      onChange={(e) => setStoreInfo((p) => ({ ...p, email: e.target.value }))}
+                    />
                   </div>
                   <div className="space-y-1.5">
                     <Label>Store address</Label>
-                    <Input placeholder="123 Main Street, Cape Town" />
+                    <Input
+                      placeholder="123 Main Street, Cape Town"
+                      value={storeInfo.address}
+                      onChange={(e) => setStoreInfo((p) => ({ ...p, address: e.target.value }))}
+                    />
                   </div>
                   <Button className="w-full" onClick={() => setStep(2)}>
                     Continue
@@ -162,6 +204,27 @@ export default function SetupWizardPage() {
                         value={branding.primaryColor}
                         onChange={(e) =>
                           setBranding((p) => ({ ...p, primaryColor: e.target.value }))
+                        }
+                        className="font-mono text-[12px]"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Secondary colour</Label>
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="color"
+                        value={branding.secondaryColor}
+                        onChange={(e) =>
+                          setBranding((p) => ({ ...p, secondaryColor: e.target.value }))
+                        }
+                        className="h-8 w-8 cursor-pointer rounded border"
+                        style={{ borderColor: "var(--border-default)" }}
+                      />
+                      <Input
+                        value={branding.secondaryColor}
+                        onChange={(e) =>
+                          setBranding((p) => ({ ...p, secondaryColor: e.target.value }))
                         }
                         className="font-mono text-[12px]"
                       />
@@ -206,6 +269,17 @@ export default function SetupWizardPage() {
                         <option key={f}>{f}</option>
                       ))}
                     </select>
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label>Logo URL (optional)</Label>
+                    <Input
+                      placeholder="https://your-cdn.com/logo.png"
+                      value={branding.logoUrl}
+                      onChange={(e) => setBranding((p) => ({ ...p, logoUrl: e.target.value }))}
+                    />
+                    <p className="text-[11px]" style={{ color: "var(--text-muted)" }}>
+                      Direct upload via Cloudinary coming in a future update.
+                    </p>
                   </div>
                   <div className="flex gap-2">
                     <Button variant="outline" onClick={() => setStep(1)} className="flex-1">
@@ -260,6 +334,11 @@ export default function SetupWizardPage() {
                       </button>
                     ))}
                   </div>
+                  {submitError && (
+                    <p className="text-[12px]" style={{ color: "var(--danger)" }}>
+                      {submitError}
+                    </p>
+                  )}
                   <div className="flex gap-2">
                     <Button variant="outline" onClick={() => setStep(2)} className="flex-1">
                       Back
@@ -272,6 +351,18 @@ export default function SetupWizardPage() {
                       {updateBranding.isPending ? "Saving…" : "Finish setup"}
                     </Button>
                   </div>
+                </div>
+              )}
+
+              {step === 4 && (
+                <div className="flex flex-col items-center gap-3 py-8">
+                  <div className="text-[32px]">✓</div>
+                  <h2 className="text-[15px] font-bold" style={{ color: "var(--text-primary)" }}>
+                    Setup complete!
+                  </h2>
+                  <p className="text-[12px]" style={{ color: "var(--text-secondary)" }}>
+                    Taking you to your dashboard…
+                  </p>
                 </div>
               )}
             </CardContent>

@@ -87,7 +87,7 @@ export const tenantRouter = createTRPCRouter({
   updateBranding: protectedProcedure
     .input(
       z.object({
-        logoUrl: z.string().url().optional(),
+        logoUrl: z.string().optional(),
         primaryColor: z
           .string()
           .regex(/^#[0-9a-fA-F]{6}$/)
