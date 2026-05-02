@@ -12,6 +12,7 @@
     --sidebar-active-bg: rgba(59, 130, 246, 0.15);
     --sidebar-active-text: #93c5fd;
     --sidebar-label: #475569;
+    --sidebar-divider: rgba(255, 255, 255, 0.08);
 
     --accent-brand: #3b82f6;
     --accent-hover: #2563eb;
@@ -163,6 +164,7 @@
   --color-sidebar-text: var(--sidebar-text);
   --color-sidebar-active-text: var(--sidebar-active-text);
   --color-sidebar-label: var(--sidebar-label);
+  --color-sidebar-divider: var(--sidebar-divider);
   --color-accent-brand: var(--accent-brand);
   --color-accent-hover: var(--accent-hover);
   --color-accent-subtle: var(--accent-subtle);

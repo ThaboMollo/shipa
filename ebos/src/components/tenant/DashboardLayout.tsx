@@ -91,7 +91,7 @@ export function DashboardLayout({
             <div className="flex items-center gap-2">
               <div
                 className="flex h-7 w-7 items-center justify-center rounded-md text-xs font-black text-white"
-                style={{ backgroundColor: "var(--accent)" }}
+                style={{ backgroundColor: "var(--accent-brand)" }}
               >
                 E
               </div>
@@ -181,16 +181,16 @@ export function DashboardLayout({
           {/* Footer */}
           <div
             className="border-t px-3 py-3"
-            style={{ borderColor: "rgba(255,255,255,0.08)" }}
+            style={{ borderColor: "var(--sidebar-divider)" }}
           >
             <div className="flex items-center gap-2.5">
               <Avatar
                 className="h-7 w-7 ring-2 ring-offset-0"
-                style={{ ["--tw-ring-color" as string]: "var(--accent)" }}
+                style={{ ["--tw-ring-color" as string]: "var(--accent-brand)" }}
               >
                 <AvatarFallback
                   className="text-[10px] font-bold text-white"
-                  style={{ backgroundColor: "#334155" }}
+                  style={{ backgroundColor: "var(--sidebar-active-bg)" }}
                 >
                   {userName.slice(0, 2).toUpperCase()}
                 </AvatarFallback>

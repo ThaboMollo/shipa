@@ -20,8 +20,9 @@ export default async function TenantDashboardLayout({
 
   const role = await prisma.userRole.findUnique({
     where: { userId_tenantId: { userId: session.user.id, tenantId: tenant.id } },
+    select: { id: true },
   });
-  if (!role) redirect("/login");
+  if (!role) notFound();
 
   return (
     <DashboardLayout
