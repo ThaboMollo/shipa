@@ -1,7 +1,9 @@
 import { Resend } from "resend";
 import { type ReactElement } from "react";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY ?? "");
+}
 
 export async function sendEmail({
   to,
@@ -12,6 +14,7 @@ export async function sendEmail({
   subject: string;
   react: ReactElement;
 }) {
+  const resend = getResend();
   const { data, error } = await resend.emails.send({
     from: "EBOS <noreply@ebos.co.za>",
     to,
