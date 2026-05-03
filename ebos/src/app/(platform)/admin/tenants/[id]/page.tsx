@@ -2,12 +2,7 @@ import { notFound } from "next/navigation";
 import { prisma } from "~/lib/prisma";
 import { Card, CardContent } from "~/components/ui/card";
 import { Badge } from "~/components/ui/badge";
-
-const STATUS_COLORS: Record<string, { bg: string; color: string }> = {
-  ACTIVE: { bg: "#d1fae5", color: "#065f46" },
-  SUSPENDED: { bg: "#fee2e2", color: "#991b1b" },
-  TRIAL: { bg: "#fef3c7", color: "#92400e" },
-};
+import { getTenantStatusBadge } from "~/lib/tenant-status";
 
 export default async function TenantDetailPage({
   params,
@@ -27,7 +22,7 @@ export default async function TenantDetailPage({
 
   if (!tenant) notFound();
 
-  const badge = STATUS_COLORS[tenant.status] ?? { bg: "#e2e8f0", color: "#374151" };
+  const badge = getTenantStatusBadge(tenant.status);
 
   return (
     <div className="p-6">
@@ -109,6 +104,22 @@ export default async function TenantDetailPage({
                 ))}
               </div>
             )}
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="mt-4">
+        <Card className="border" style={{ borderColor: "var(--border-default)" }}>
+          <CardContent className="pt-4">
+            <h2 className="mb-3 text-[13px] font-semibold" style={{ color: "var(--text-primary)" }}>Actions</h2>
+            <div className="flex gap-2">
+              <button disabled className="cursor-not-allowed rounded-md border px-3 py-1.5 text-[12px] font-medium opacity-50" style={{ borderColor: "var(--border-default)", color: "var(--text-secondary)" }} title="Available in Phase 5">
+                {tenant.status === "SUSPENDED" ? "Activate" : "Suspend"}
+              </button>
+              <button disabled className="cursor-not-allowed rounded-md border px-3 py-1.5 text-[12px] font-medium opacity-50" style={{ borderColor: "var(--border-default)", color: "var(--text-secondary)" }} title="Available in Phase 5">
+                Change tier
+              </button>
+            </div>
           </CardContent>
         </Card>
       </div>
