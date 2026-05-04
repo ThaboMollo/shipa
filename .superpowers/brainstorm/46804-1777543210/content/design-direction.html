@@ -1,0 +1,81 @@
+<h2>Design Direction</h2>
+<p class="subtitle">Which visual personality fits EBOS best? This shapes the dashboard, admin panel, and POS.</p>
+
+<div class="options">
+
+  <!-- Option A: Clean & Professional -->
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Clean & Professional</h3>
+      <p style="margin-bottom: 12px;">Shopify / Stripe aesthetic. Light backgrounds, neutral greys, functional density. Serious tool feel.</p>
+      <div style="background: #f8f9fa; border-radius: 8px; padding: 12px; font-family: sans-serif;">
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;">
+          <div style="width: 8px; height: 8px; border-radius: 2px; background: #6366f1;"></div>
+          <span style="font-size: 13px; color: #111; font-weight: 500;">Dashboard</span>
+          <span style="margin-left: auto; font-size: 11px; color: #6b7280; background: #f3f4f6; padding: 2px 8px; border-radius: 10px;">127 tenants</span>
+        </div>
+        <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 12px; display: flex; gap: 8px; align-items: center;">
+          <div style="flex: 1; height: 6px; background: #6366f1; border-radius: 3px;"></div>
+          <div style="flex: 2; height: 6px; background: #e5e7eb; border-radius: 3px;"></div>
+          <span style="font-size: 11px; color: #6b7280;">R145,230 MRR</span>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Familiar to SaaS users</li><li>Good for dense data</li><li>Easy to extend</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Can feel generic</li><li>Less brand character</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: Bold & Dark -->
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Bold & Dark</h3>
+      <p style="margin-bottom: 12px;">Linear / Vercel aesthetic. Dark mode first, high contrast, vivid accents. Premium, modern feel.</p>
+      <div style="background: #0d0d0d; border-radius: 8px; padding: 12px; font-family: sans-serif;">
+        <div style="background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;">
+          <div style="width: 8px; height: 8px; border-radius: 2px; background: #00d4aa;"></div>
+          <span style="font-size: 13px; color: #fff; font-weight: 500;">Dashboard</span>
+          <span style="margin-left: auto; font-size: 11px; color: #888; background: #222; padding: 2px 8px; border-radius: 10px;">127 tenants</span>
+        </div>
+        <div style="background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 6px; padding: 8px 12px; display: flex; gap: 8px; align-items: center;">
+          <div style="flex: 1; height: 6px; background: #00d4aa; border-radius: 3px;"></div>
+          <div style="flex: 2; height: 6px; background: #2a2a2a; border-radius: 3px;"></div>
+          <span style="font-size: 11px; color: #888;">R145,230 MRR</span>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Strong brand identity</li><li>Premium perception</li><li>Great for POS</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Harder for data-dense screens</li><li>More design work</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Warm & Grounded -->
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Warm & Grounded</h3>
+      <p style="margin-bottom: 12px;">Notion / Framer aesthetic. Warm neutrals, earthy accents, approachable. Feels local, not corporate.</p>
+      <div style="background: #faf8f5; border-radius: 8px; padding: 12px; font-family: sans-serif;">
+        <div style="background: #fff; border: 1px solid #e8e0d5; border-radius: 6px; padding: 8px 12px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px;">
+          <div style="width: 8px; height: 8px; border-radius: 2px; background: #c97c3a;"></div>
+          <span style="font-size: 13px; color: #2c1f14; font-weight: 500;">Dashboard</span>
+          <span style="margin-left: auto; font-size: 11px; color: #8b7355; background: #f5ede3; padding: 2px 8px; border-radius: 10px;">127 tenants</span>
+        </div>
+        <div style="background: #fff; border: 1px solid #e8e0d5; border-radius: 6px; padding: 8px 12px; display: flex; gap: 8px; align-items: center;">
+          <div style="flex: 1; height: 6px; background: #c97c3a; border-radius: 3px;"></div>
+          <div style="flex: 2; height: 6px; background: #e8e0d5; border-radius: 3px;"></div>
+          <span style="font-size: 11px; color: #8b7355;">R145,230 MRR</span>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Unique positioning</li><li>Feels African/local</li><li>Less corporate</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Harder to appear enterprise</li><li>Niche appeal</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,162 @@
+<h2>Sidebar Style</h2>
+<p class="subtitle">Same structure (A), same accent (blue) — but the sidebar's colour treatment changes the whole feel.</p>
+
+<div class="options">
+
+  <!-- Option A: Dark sidebar -->
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Dark Sidebar</h3>
+      <p style="margin-bottom: 12px;">Shopify, GitHub, Slack. Dark nav against a light content area — strong contrast, feels substantial.</p>
+      <div style="border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; font-family: sans-serif; display: flex; height: 200px;">
+        <div style="width: 176px; background: #1e293b; padding: 12px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px;">
+          <div style="font-size: 12px; font-weight: 800; color: #fff; padding: 4px 8px; margin-bottom: 8px; letter-spacing: -0.02em;">EBOS</div>
+          <div style="font-size: 10px; font-weight: 700; color: #475569; letter-spacing: 0.08em; padding: 0 8px; margin-bottom: 4px;">STORE</div>
+          <div style="background: rgba(59,130,246,0.2); border-radius: 6px; padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #3b82f6; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #fff; font-weight: 600;">Dashboard</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #334155; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #94a3b8;">Products</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #334155; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #94a3b8;">Orders</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #334155; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #94a3b8;">Inventory</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #334155; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #94a3b8;">POS</span>
+          </div>
+        </div>
+        <div style="flex: 1; background: #f8fafc; padding: 16px;">
+          <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Dashboard</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #0f172a;">R12,450</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Revenue today</div>
+            </div>
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #0f172a;">24</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Orders today</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Strong visual separation</li><li>Nav never competes with content</li><li>Familiar, trusted</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Heavier feel</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: White sidebar with border -->
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>White Sidebar + Border</h3>
+      <p style="margin-bottom: 12px;">Linear, Notion, Vercel. All white with a subtle border. Clean and airy — everything breathes.</p>
+      <div style="border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; font-family: sans-serif; display: flex; height: 200px;">
+        <div style="width: 176px; background: #fff; border-right: 1px solid #e5e7eb; padding: 12px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px;">
+          <div style="font-size: 12px; font-weight: 800; color: #0f172a; padding: 4px 8px; margin-bottom: 8px; letter-spacing: -0.02em;">EBOS</div>
+          <div style="font-size: 10px; font-weight: 700; color: #94a3b8; letter-spacing: 0.08em; padding: 0 8px; margin-bottom: 4px;">STORE</div>
+          <div style="background: #eff6ff; border-radius: 6px; padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #3b82f6; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #1d4ed8; font-weight: 600;">Dashboard</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #e2e8f0; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #64748b;">Products</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #e2e8f0; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #64748b;">Orders</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #e2e8f0; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #64748b;">Inventory</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #e2e8f0; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #64748b;">POS</span>
+          </div>
+        </div>
+        <div style="flex: 1; background: #f8fafc; padding: 16px;">
+          <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Dashboard</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #0f172a;">R12,450</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Revenue today</div>
+            </div>
+            <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #0f172a;">24</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Orders today</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Lightest possible feel</li><li>Very modern</li><li>Easy on long sessions</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Nav blends into content</li><li>Less hierarchy</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Light grey sidebar -->
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Grey Sidebar</h3>
+      <p style="margin-bottom: 12px;">Stripe Dashboard, Intercom. Light grey sidebar — separation without going dark. The middle ground.</p>
+      <div style="border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; font-family: sans-serif; display: flex; height: 200px;">
+        <div style="width: 176px; background: #f1f5f9; border-right: 1px solid #e2e8f0; padding: 12px; flex-shrink: 0; display: flex; flex-direction: column; gap: 2px;">
+          <div style="font-size: 12px; font-weight: 800; color: #0f172a; padding: 4px 8px; margin-bottom: 8px; letter-spacing: -0.02em;">EBOS</div>
+          <div style="font-size: 10px; font-weight: 700; color: #94a3b8; letter-spacing: 0.08em; padding: 0 8px; margin-bottom: 4px;">STORE</div>
+          <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 7px 10px; display: flex; align-items: center; gap: 8px; box-shadow: 0 1px 2px rgba(0,0,0,0.05);">
+            <div style="width: 14px; height: 14px; background: #3b82f6; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #0f172a; font-weight: 600;">Dashboard</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #cbd5e1; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #475569;">Products</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #cbd5e1; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #475569;">Orders</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #cbd5e1; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #475569;">Inventory</span>
+          </div>
+          <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+            <div style="width: 14px; height: 14px; background: #cbd5e1; border-radius: 3px; flex-shrink:0;"></div>
+            <span style="font-size: 12px; color: #475569;">POS</span>
+          </div>
+        </div>
+        <div style="flex: 1; background: #fff; padding: 16px;">
+          <div style="font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Dashboard</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #0f172a;">R12,450</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Revenue today</div>
+            </div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px;">
+              <div style="font-size: 20px; font-weight: 700; color: #0f172a;">24</div>
+              <div style="font-size: 11px; color: #64748b; margin-top: 2px;">Orders today</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Clear separation without darkness</li><li>Active item pops on white</li><li>Stripe/Intercom familiarity</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Can feel dated vs pure white</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>

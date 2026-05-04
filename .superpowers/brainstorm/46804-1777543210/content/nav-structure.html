@@ -1,0 +1,144 @@
+<h2>Dashboard Navigation Structure</h2>
+<p class="subtitle">This layout carries across the tenant dashboard, platform admin, and POS. Pick the structure that feels right.</p>
+
+<div class="options">
+
+  <!-- Option A: Left Sidebar (Icon + Label) -->
+  <div class="option" data-choice="a" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Left Sidebar — Icon + Label</h3>
+      <p style="margin-bottom: 12px;">Wide sidebar with icons and text labels. Standard SaaS pattern (Shopify, Notion, Linear).</p>
+      <div style="background: #f3f4f6; border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; font-family: sans-serif;">
+        <div style="display: flex; height: 180px;">
+          <div style="width: 180px; background: #1e293b; padding: 12px; flex-shrink: 0;">
+            <div style="font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.08em; margin-bottom: 8px; padding: 0 8px;">STORE</div>
+            <div style="background: rgba(99,102,241,0.2); border-radius: 6px; padding: 7px 10px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <div style="width: 14px; height: 14px; background: #6366f1; border-radius: 3px;"></div>
+              <span style="font-size: 12px; color: #fff; font-weight: 600;">Dashboard</span>
+            </div>
+            <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <div style="width: 14px; height: 14px; background: #475569; border-radius: 3px;"></div>
+              <span style="font-size: 12px; color: #94a3b8;">Products</span>
+            </div>
+            <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+              <div style="width: 14px; height: 14px; background: #475569; border-radius: 3px;"></div>
+              <span style="font-size: 12px; color: #94a3b8;">Orders</span>
+            </div>
+            <div style="padding: 7px 10px; display: flex; align-items: center; gap: 8px;">
+              <div style="width: 14px; height: 14px; background: #475569; border-radius: 3px;"></div>
+              <span style="font-size: 12px; color: #94a3b8;">Inventory</span>
+            </div>
+          </div>
+          <div style="flex: 1; padding: 14px;">
+            <div style="font-size: 14px; font-weight: 700; color: #111; margin-bottom: 10px;">Dashboard</div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px;">
+                <div style="font-size: 18px; font-weight: 700; color: #111;">342</div>
+                <div style="font-size: 11px; color: #6b7280;">Products</div>
+              </div>
+              <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px;">
+                <div style="font-size: 18px; font-weight: 700; color: #111;">89</div>
+                <div style="font-size: 11px; color: #6b7280;">Orders</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Most familiar pattern</li><li>Good for many nav items</li><li>Easy to scan</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Takes horizontal space</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option B: Collapsed Icon Rail -->
+  <div class="option" data-choice="b" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Icon Rail + Flyout Panels</h3>
+      <p style="margin-bottom: 12px;">Narrow icon-only sidebar expands into a flyout panel. More content space. Used by Figma, VS Code.</p>
+      <div style="background: #f3f4f6; border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; font-family: sans-serif;">
+        <div style="display: flex; height: 180px;">
+          <div style="width: 48px; background: #1e293b; padding: 8px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 6px;">
+            <div style="width: 28px; height: 28px; background: rgba(99,102,241,0.3); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 10px; height: 10px; background: #6366f1; border-radius: 2px;"></div>
+            </div>
+            <div style="width: 28px; height: 28px; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 10px; height: 10px; background: #475569; border-radius: 2px;"></div>
+            </div>
+            <div style="width: 28px; height: 28px; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 10px; height: 10px; background: #475569; border-radius: 2px;"></div>
+            </div>
+            <div style="width: 28px; height: 28px; background: rgba(255,255,255,0.05); border-radius: 6px; display: flex; align-items: center; justify-content: center;">
+              <div style="width: 10px; height: 10px; background: #475569; border-radius: 2px;"></div>
+            </div>
+          </div>
+          <div style="width: 120px; background: #f8fafc; border-right: 1px solid #e5e7eb; padding: 10px;">
+            <div style="font-size: 11px; font-weight: 700; color: #6b7280; margin-bottom: 6px;">PRODUCTS</div>
+            <div style="font-size: 11px; color: #374151; padding: 4px 6px; background: #e0e7ff; border-radius: 4px; margin-bottom: 3px;">All Products</div>
+            <div style="font-size: 11px; color: #6b7280; padding: 4px 6px; margin-bottom: 3px;">Categories</div>
+            <div style="font-size: 11px; color: #6b7280; padding: 4px 6px; margin-bottom: 3px;">Attributes</div>
+            <div style="font-size: 11px; color: #6b7280; padding: 4px 6px;">Matching</div>
+          </div>
+          <div style="flex: 1; padding: 14px;">
+            <div style="font-size: 14px; font-weight: 700; color: #111; margin-bottom: 10px;">All Products</div>
+            <div style="height: 80px; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px;"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Maximum content space</li><li>Context-sensitive sub-nav</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>More complex to build</li><li>Less discoverable</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Option C: Top bar + Left sidebar hybrid -->
+  <div class="option" data-choice="c" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>Top Bar + Contextual Sidebar</h3>
+      <p style="margin-bottom: 12px;">Top bar for tenant switching / global actions. Left sidebar for section nav. Used by Vercel, Supabase.</p>
+      <div style="background: #f3f4f6; border-radius: 8px; overflow: hidden; border: 1px solid #e5e7eb; font-family: sans-serif;">
+        <div style="background: #fff; border-bottom: 1px solid #e5e7eb; padding: 8px 14px; display: flex; align-items: center; gap: 16px;">
+          <div style="font-size: 12px; font-weight: 800; color: #111;">EBOS</div>
+          <div style="font-size: 11px; color: #6b7280; background: #f3f4f6; padding: 3px 8px; border-radius: 4px;">Urban Edge ▾</div>
+          <div style="margin-left: auto; display: flex; gap: 12px;">
+            <div style="font-size: 11px; color: #6b7280;">Settings</div>
+            <div style="width: 20px; height: 20px; background: #6366f1; border-radius: 50%;"></div>
+          </div>
+        </div>
+        <div style="display: flex; height: 148px;">
+          <div style="width: 140px; background: #fafafa; border-right: 1px solid #e5e7eb; padding: 10px;">
+            <div style="font-size: 11px; color: #374151; font-weight: 600; padding: 5px 8px; background: #e0e7ff; border-radius: 4px; margin-bottom: 3px;">Dashboard</div>
+            <div style="font-size: 11px; color: #6b7280; padding: 5px 8px; margin-bottom: 3px;">Products</div>
+            <div style="font-size: 11px; color: #6b7280; padding: 5px 8px; margin-bottom: 3px;">Orders</div>
+            <div style="font-size: 11px; color: #6b7280; padding: 5px 8px;">Customers</div>
+          </div>
+          <div style="flex: 1; padding: 14px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;">
+              <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px;">
+                <div style="font-size: 16px; font-weight: 700; color: #111;">R12k</div>
+                <div style="font-size: 10px; color: #6b7280;">Revenue</div>
+              </div>
+              <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px;">
+                <div style="font-size: 16px; font-weight: 700; color: #111;">24</div>
+                <div style="font-size: 10px; color: #6b7280;">Orders</div>
+              </div>
+              <div style="background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px;">
+                <div style="font-size: 16px; font-weight: 700; color: #111;">342</div>
+                <div style="font-size: 10px; color: #6b7280;">Products</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pros-cons" style="margin-top: 10px;">
+        <div class="pros"><h4>Pros</h4><ul><li>Top bar = tenant context always visible</li><li>Clean separation of concerns</li></ul></div>
+        <div class="cons"><h4>Cons</h4><ul><li>Takes vertical space</li><li>Two navs to manage</li></ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
