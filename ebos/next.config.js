@@ -5,6 +5,9 @@
 import "./src/env.js";
 
 /** @type {import("next").NextConfig} */
-const config = {};
+const config = {
+  // Required for Docker/Railway — packages everything into a self-contained server.js
+  output: "standalone",
+};
 
 export default config;

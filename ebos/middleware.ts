@@ -7,8 +7,13 @@ function getSubdomain(hostname: string): string | null {
   // Remove port if present
   const host = hostname.split(":")[0] ?? hostname;
 
-  // localhost and Vercel preview URLs have no tenant subdomain
-  if (host === "localhost" || host.includes("vercel.app")) return null;
+  // No tenant subdomains on local dev or platform hosting URLs
+  if (
+    host === "localhost" ||
+    host.includes("vercel.app") ||
+    host.includes("railway.app")
+  )
+    return null;
 
   // Must end with .ebos.co.za
   if (!host.endsWith(`.${PLATFORM_DOMAIN}`)) return null;
@@ -24,7 +29,8 @@ function isOnMainDomain(hostname: string): boolean {
     host === PLATFORM_DOMAIN ||
     host === `www.${PLATFORM_DOMAIN}` ||
     host === "localhost" ||
-    host.includes("vercel.app")
+    host.includes("vercel.app") ||
+    host.includes("railway.app")
   );
 }
 
