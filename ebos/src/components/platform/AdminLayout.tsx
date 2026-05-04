@@ -13,8 +13,6 @@ const NAV = [
   { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
-const ADMIN_RED = "#ef4444";
-
 export function AdminLayout({
   children,
   userName,
@@ -36,7 +34,7 @@ export function AdminLayout({
           <div className="flex items-center gap-2">
             <div
               className="flex h-7 w-7 items-center justify-center rounded-md text-xs font-black text-white"
-              style={{ backgroundColor: ADMIN_RED }}
+              style={{ backgroundColor: "var(--admin-accent)" }}
             >
               E
             </div>
@@ -44,10 +42,9 @@ export function AdminLayout({
               EBOS
             </span>
             <Badge
-              className="ml-1 h-4 px-1 text-[9px] font-bold"
+              className="ml-1 h-4 px-1 text-[9px] font-bold text-white"
               style={{
-                backgroundColor: ADMIN_RED,
-                color: "#fff",
+                backgroundColor: "var(--admin-accent)",
                 border: "none",
               }}
             >
@@ -88,8 +85,8 @@ export function AdminLayout({
                 style={
                   isActive
                     ? {
-                        backgroundColor: "rgba(239,68,68,0.15)",
-                        color: "#fca5a5",
+                        backgroundColor: "var(--admin-active-bg)",
+                        color: "var(--admin-active-text)",
                         fontWeight: 600,
                       }
                     : { color: "var(--sidebar-text)" }
@@ -105,16 +102,16 @@ export function AdminLayout({
         {/* Footer */}
         <div
           className="border-t px-3 py-3"
-          style={{ borderColor: "rgba(255,255,255,0.08)" }}
+          style={{ borderColor: "var(--sidebar-divider)" }}
         >
           <div className="flex items-center gap-2.5">
             <Avatar
               className="h-7 w-7 ring-2 ring-offset-0"
-              style={{ ["--tw-ring-color" as string]: ADMIN_RED }}
+              style={{ ["--tw-ring-color" as string]: "var(--admin-accent)" }}
             >
               <AvatarFallback
                 className="text-[10px] font-bold text-white"
-                style={{ backgroundColor: "#334155" }}
+                style={{ backgroundColor: "var(--sidebar-avatar-bg)" }}
               >
                 {userName.slice(0, 2).toUpperCase()}
               </AvatarFallback>

@@ -14,6 +14,12 @@
     --sidebar-label: #475569;
     --sidebar-divider: rgba(255, 255, 255, 0.08);
 
+    /* Platform admin distinct tokens */
+    --admin-accent: #ef4444;
+    --admin-active-bg: rgba(239, 68, 68, 0.15);
+    --admin-active-text: #fca5a5;
+    --sidebar-avatar-bg: #334155;
+
     --accent-brand: #3b82f6;
     --accent-hover: #2563eb;
     --accent-subtle: #eff6ff;
